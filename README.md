@@ -13,6 +13,7 @@ rebuilt in 2026 the same way as [oblique](https://oblique.ookb.co): no build ste
 - `trady.json`: the endings, a plain array of strings. the only remaining copy of the list!
 - `trady.js`: fetches `trady.json`, swaps in a new ending on each press without reloading, and builds the list page
 - `kits.js`: picks a color kit before the page paints, and again with every new ending, the way the drupal site loaded a new kit each time. the kits themselves (ground, ink, ending color, with contrast ratios) are at the top of `trady.css`
+- `vote.js`: "these colors? yes / no" in the header, a vote on the color kit on screen (not the ending). votes go to [wjavelength](https://wjavelength.wjerk.shop/results), the wjerk color system's site, and show up there under "trady's kits". its kit list has to match the one in `trady.css`. served from localhost, it posts to a local `wrangler dev` of that site (port 8787) instead
 - `kit.css`: a copy of the shared design kit from `color-system-and-guidelines` (colors, type scale, dark mode, focus ring). re-copy it, don't edit it here
 - `trady.css`: the color kits and the parts particular to this site. to try a typeface, add its `@font-face` there and set `--font-display`
 - `favicon.svg` / `apple-touch-icon.png`: the icon

@@ -19,6 +19,13 @@
   <div class="container">
 
     <header>
+      <!-- Shown by vote.js. A vote on the colors on screen, not the ending. -->
+      <div id="kit-vote" class="kit-vote" role="group" aria-labelledby="kit-vote-q" hidden>
+        <span id="kit-vote-q">These colors?</span>
+        <button type="button" data-liked="true" aria-pressed="false">Yes</button>
+        <button type="button" data-liked="false" aria-pressed="false">No</button>
+        <span id="kit-vote-status" class="kit-vote-status" aria-live="polite"></span>
+      </div>
       <a class="altview" href="list.html">View all</a>
     </header>
 
@@ -44,6 +51,7 @@
 
 
   <script src="trady.js" defer></script>
+  <script src="vote.js" defer></script>
 </body>
 
 </html>

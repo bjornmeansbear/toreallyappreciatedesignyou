@@ -125,7 +125,71 @@ footer p {
 
 .random header {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: flex-end;
+  gap: 0.75rem 1.5rem;
+}
+
+/* ---- "These colors? Yes / No" (vote.js) ----
+   Same pill language as the View all link. Pressed means this browser's
+   answer for the kit on screen: filled with ink, like a hovered link. */
+.kit-vote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: auto;
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.kit-vote[hidden] {
+  display: none;
+}
+
+.kit-vote span:first-child {
+  margin-right: 0.25rem;
+}
+
+.kit-vote button {
+  min-height: 2.75rem; /* 44px touch target */
+  min-width: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--color-text);
+  border-radius: 999px;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.kit-vote button[aria-pressed="true"] {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+@media (hover: hover) {
+  .kit-vote button:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+}
+
+/* For screen readers: the pressed state already shows the answer. */
+.kit-vote-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .random main {
