@@ -1,4 +1,4 @@
-// "These colors? Yes / No": a vote on the color kit on screen, not the
+// The color vote card: "Do you like this color combination?", a vote on the color kit on screen, not the
 // ending. Votes go to Wjavelength (wjavelength.wjerk.shop), the Wjerk color
 // system's site, where they count alongside its own voter and show up under
 // "Trady's kits" on its results page.
@@ -33,6 +33,7 @@
   var root = document.documentElement;
   var buttons = box.querySelectorAll('button[data-liked]');
   var status = document.getElementById('kit-vote-status');
+  var names = box.querySelectorAll('code[data-role]');
 
   // Storage can be blocked; then votes still go through, just unremembered.
   function load(key, fallback) {
@@ -48,8 +49,11 @@
   if (!voter) { voter = crypto.randomUUID(); save('trady-voter', voter); }
   var votes = load('trady-kit-votes', {});
 
-  // Show this browser's answer for whichever kit is up now.
+  // Show the kit's token names, and this browser's answer, for whichever
+  // kit is up now.
   function sync() {
+    var set = KITS[root.dataset.kit] || [];
+    names.forEach(function (n) { n.textContent = set[n.dataset.role] || ''; });
     var mine = votes[root.dataset.kit];
     buttons.forEach(function (b) {
       b.setAttribute('aria-pressed', String(mine !== undefined && String(mine) === b.dataset.liked));
@@ -72,7 +76,9 @@
         liked: liked, voter: voter, source: 'trady'
       })
     }).then(function (res) {
-      status.textContent = res.ok ? (liked ? 'Yes' : 'No') + ' to the ' + kit + ' kit, saved.' : 'That vote didn’t save.';
+      status.textContent = res.ok
+        ? 'Saved. Press the sentence for a new combination.'
+        : 'That vote didn’t save. Try again in a moment.';
     }).catch(function () {
       status.textContent = 'That vote didn’t save. Offline?';
     });

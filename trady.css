@@ -125,21 +125,60 @@ footer p {
 
 .random header {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   justify-content: flex-end;
-  gap: 0.75rem 1.5rem;
 }
 
-/* ---- "These colors? Yes / No" (vote.js) ----
-   Same pill language as the View all link. Pressed means this browser's
-   answer for the kit on screen: filled with ink, like a hovered link. */
-.kit-vote {
+/* ---- the color vote card (vote.js) ----
+   A small paper object on the poster: its own paper and ink in every kit
+   (RULES "Objects keep their own paper and ink"), tilted -7deg, the accent
+   tilt for the one loud thing, with an offset outline instead of a blur.
+   Ink on paper: --wjerk-black on --wjerk-white, 13.9:1. */
+.foot-row {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  margin-right: auto;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+/* Wide: credits left, card right, both on the bottom line, clear of the
+   headline however long the ending runs. */
+@media (min-width: 55rem) {
+  .foot-row {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+}
+
+.kit-card[hidden] {
+  display: none;
+}
+
+.kit-card {
+  --paper: var(--wjerk-white);
+  --ink: var(--wjerk-black);
+  align-self: flex-start;
+  width: min(100% - 1.5rem, 19.5rem);
+  margin: 0.75rem 0 0.75rem 0.75rem;
+  padding: 1.125rem 1.125rem 1.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 0.375rem 0.375rem 0 var(--ink); /* offset outline, no blur */
+  transform: rotate(-7deg);
+  transform-origin: 30% 50%;
+  color-scheme: light;
+}
+
+@media (min-width: 55rem) {
+  .kit-card {
+    align-self: auto;
+    flex: none;
+    margin: 0 1.5rem 1.5rem 0;
+  }
+}
+
+.kit-card-label {
+  margin: 0 0 0.375rem;
   font-size: var(--text-xs);
   line-height: var(--leading-xs);
   font-weight: bold;
@@ -147,49 +186,99 @@ footer p {
   letter-spacing: 0.08em;
 }
 
-.kit-vote[hidden] {
-  display: none;
+.kit-card h2 {
+  margin: 0 0 0.75rem;
+  font-size: var(--text-md);
+  line-height: var(--leading-md);
+  color: var(--ink);
 }
 
-.kit-vote span:first-child {
-  margin-right: 0.25rem;
+.kit-swatches {
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  border-top: 1px solid var(--ink);
 }
 
-.kit-vote button {
+.kit-swatches li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0;
+  border-bottom: 1px solid var(--ink);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+
+.kit-swatches code {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.kit-chip {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  border: 1px solid var(--ink);
+}
+
+.kit-card-note {
+  margin: 0 0 1.125rem;
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+
+.kit-card-answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+/* Buttons are chrome, so square: 2px ink rule, pressed fills with ink. */
+.kit-card button {
   min-height: 2.75rem; /* 44px touch target */
-  min-width: 2.75rem;
-  padding: 0 1rem;
-  border: 1px solid var(--color-text);
-  border-radius: 999px;
-  background: none;
-  color: var(--color-text);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
   font: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   cursor: pointer;
 }
 
-.kit-vote button[aria-pressed="true"] {
-  background: var(--color-text);
-  color: var(--color-bg);
+.kit-card button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
 }
 
 @media (hover: hover) {
-  .kit-vote button:hover {
-    background: var(--color-text);
-    color: var(--color-bg);
+  .kit-card button:hover {
+    background: var(--ink);
+    color: var(--paper);
   }
 }
 
-/* For screen readers: the pressed state already shows the answer. */
-.kit-vote-status {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+/* The kit's own focus color can vanish on this paper; ink never does. */
+.kit-card button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.kit-card-status {
+  margin: 0.75rem 0 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+
+.kit-card-status:empty {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .kit-card { border-color: CanvasText; }
 }
 
 .random main {
