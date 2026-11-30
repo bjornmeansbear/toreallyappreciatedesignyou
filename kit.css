@@ -482,3 +482,81 @@ select:focus-visible {
    @media (min-width: 40rem) { ... }   tablet / two-column
    @media (min-width: 55rem) { ... }   desktop / wider treatment
 */
+
+/* ---- picked sets ----
+   Sets marked USE THIS, written by scripts/pick.py (don't hand-edit the
+   format: the script and Wjavelength both parse it). Put one on any
+   element, usually <html>: <html data-set="cream-pink">. A set is fixed
+   colors, like an object, so it holds in dark mode too; every border and
+   muted tone follows its text, the way trady's kits do. */
+[data-set="earth"] {
+  --color-bg: var(--black-3); --color-surface: var(--black-3); --color-surface-2: var(--black-3);
+  --color-text: var(--light-gray-1); --color-text-muted: var(--light-gray-1); --color-text-subtle: var(--light-gray-1);
+  --color-border: var(--light-gray-1); --color-border-subtle: var(--light-gray-1); --color-frame: var(--light-gray-1);
+  --color-accent: var(--yellow-2); --color-accent-hover: var(--yellow-2);
+  background: var(--color-bg); color: var(--color-text); color-scheme: dark;
+}
+[data-set="earth2"] {
+  --color-bg: var(--black-6); --color-surface: var(--black-6); --color-surface-2: var(--black-6);
+  --color-text: var(--light-gray-1); --color-text-muted: var(--light-gray-1); --color-text-subtle: var(--light-gray-1);
+  --color-border: var(--light-gray-1); --color-border-subtle: var(--light-gray-1); --color-frame: var(--light-gray-1);
+  --color-accent: var(--yellow-3); --color-accent-hover: var(--yellow-3);
+  background: var(--color-bg); color: var(--color-text); color-scheme: dark;
+}
+[data-set="creamy"] {
+  --color-bg: var(--goldenrod-0); --color-surface: var(--goldenrod-0); --color-surface-2: var(--goldenrod-0);
+  --color-text: var(--purple-gray-9); --color-text-muted: var(--purple-gray-9); --color-text-subtle: var(--purple-gray-9);
+  --color-border: var(--purple-gray-9); --color-border-subtle: var(--purple-gray-9); --color-frame: var(--purple-gray-9);
+  --color-accent: var(--red-6); --color-accent-hover: var(--red-6);
+  background: var(--color-bg); color: var(--color-text);
+}
+[data-set="brick"] {
+  --color-bg: var(--wjerk-red); --color-surface: var(--wjerk-red); --color-surface-2: var(--wjerk-red);
+  --color-text: var(--white-0); --color-text-muted: var(--white-0); --color-text-subtle: var(--white-0);
+  --color-border: var(--white-0); --color-border-subtle: var(--white-0); --color-frame: var(--white-0);
+  --color-accent: var(--yellow-0); --color-accent-hover: var(--yellow-0);
+  background: var(--color-bg); color: var(--color-text); color-scheme: dark;
+}
+[data-set="umber"] {
+  --color-bg: var(--wjerk-brown); --color-surface: var(--wjerk-brown); --color-surface-2: var(--wjerk-brown);
+  --color-text: var(--white-0); --color-text-muted: var(--white-0); --color-text-subtle: var(--white-0);
+  --color-border: var(--white-0); --color-border-subtle: var(--white-0); --color-frame: var(--white-0);
+  --color-accent: var(--pink-3); --color-accent-hover: var(--pink-3);
+  background: var(--color-bg); color: var(--color-text); color-scheme: dark;
+}
+[data-set="cream"] {
+  --color-bg: var(--yellow-0); --color-surface: var(--yellow-0); --color-surface-2: var(--yellow-0);
+  --color-text: var(--black-9); --color-text-muted: var(--black-9); --color-text-subtle: var(--black-9);
+  --color-border: var(--black-9); --color-border-subtle: var(--black-9); --color-frame: var(--black-9);
+  --color-accent: var(--pink-5); --color-accent-hover: var(--pink-5);
+  background: var(--color-bg); color: var(--color-text);
+}
+[data-set="mustard"] {
+  --color-bg: var(--wjerk-yellow); --color-surface: var(--wjerk-yellow); --color-surface-2: var(--wjerk-yellow);
+  --color-text: var(--black-9); --color-text-muted: var(--black-9); --color-text-subtle: var(--black-9);
+  --color-border: var(--black-9); --color-border-subtle: var(--black-9); --color-frame: var(--black-9);
+  --color-accent: var(--pink-7); --color-accent-hover: var(--pink-7);
+  background: var(--color-bg); color: var(--color-text);
+}
+[data-set="pink"] {
+  --color-bg: var(--pink-5); --color-surface: var(--pink-5); --color-surface-2: var(--pink-5);
+  --color-text: var(--white-0); --color-text-muted: var(--white-0); --color-text-subtle: var(--white-0);
+  --color-border: var(--white-0); --color-border-subtle: var(--white-0); --color-frame: var(--white-0);
+  --color-accent: var(--yellow-0); --color-accent-hover: var(--yellow-0);
+  background: var(--color-bg); color: var(--color-text); color-scheme: dark;
+}
+[data-set="lilac"] {
+  --color-bg: var(--wjerk-purple); --color-surface: var(--wjerk-purple); --color-surface-2: var(--wjerk-purple);
+  --color-text: var(--black-9); --color-text-muted: var(--black-9); --color-text-subtle: var(--black-9);
+  --color-border: var(--black-9); --color-border-subtle: var(--black-9); --color-frame: var(--black-9);
+  --color-accent: var(--pink-8); --color-accent-hover: var(--pink-8);
+  background: var(--color-bg); color: var(--color-text);
+}
+[data-set="night"] {
+  --color-bg: var(--brown-9); --color-surface: var(--brown-9); --color-surface-2: var(--brown-9);
+  --color-text: var(--brown-0); --color-text-muted: var(--brown-0); --color-text-subtle: var(--brown-0);
+  --color-border: var(--brown-0); --color-border-subtle: var(--brown-0); --color-frame: var(--brown-0);
+  --color-accent: var(--pink-3); --color-accent-hover: var(--pink-3);
+  background: var(--color-bg); color: var(--color-text); color-scheme: dark;
+}
+/* ---- end picked sets ---- */
