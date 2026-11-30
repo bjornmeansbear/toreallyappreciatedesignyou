@@ -34,34 +34,31 @@
       <p id="trady-hint" class="visually-hidden">Press for another ending.</p>
     </main>
 
-    <div class="foot-row">
-      <!-- The color vote, shown by vote.js. A small paper card of its own,
-           fixed colors in every kit, voting on the kit, not the ending. -->
-      <section id="kit-vote" class="kit-card" aria-labelledby="kit-vote-q" hidden>
-        <p class="kit-card-label">Color vote</p>
-        <h2 id="kit-vote-q">Do you like this color combination?</h2>
-        <ul class="kit-swatches">
-          <li><span class="kit-chip" style="background: var(--kit-ground)"></span>Ground <code data-role="0"></code></li>
-          <li><span class="kit-chip" style="background: var(--kit-ink)"></span>Text <code data-role="1"></code></li>
-          <li><span class="kit-chip" style="background: var(--kit-end)"></span>Accent <code data-role="2"></code></li>
-        </ul>
-        <p class="kit-card-note">Every combination here passes AA contrast. Readable is the floor; is it any good?</p>
-        <div class="kit-card-answers">
-          <button type="button" data-liked="true" aria-pressed="false">Yes</button>
-          <button type="button" data-liked="false" aria-pressed="false">No</button>
-        </div>
-        <p id="kit-vote-status" class="kit-card-status" aria-live="polite"></p>
-      </section>
-
     <footer>
       <p>Made in 2009 as a &ldquo;poster&rdquo; for a visiting artist workshop with Andrew Blauvelt. Every ending
         was written by a visitor to the original website.</p>
       <p>&copy; 2009&ndash;2026 Kristian Bj&oslash;rnard &para; A <a href="https://a.wjerk.shop/">Wjerk</a> project</p>
     </footer>
-    </div>
 
   </div>
 
+  <!-- The color vote, shown by vote.js: a small card of its own, pinned to
+       the lower right, in fixed colors whatever kit is up. It votes on the
+       kit, not the ending. -->
+  <section id="kit-vote" class="kit-card" aria-labelledby="kit-vote-q" hidden>
+    <p class="kit-card-label">Color vote</p>
+    <h2 id="kit-vote-q">Do you like this color combination?</h2>
+    <ul class="kit-swatches">
+      <li><span class="kit-chip" style="background: var(--kit-ground)"></span><span>Ground</span><code data-role="0"></code></li>
+      <li><span class="kit-chip" style="background: var(--kit-ink)"></span><span>Text</span><code data-role="1"></code></li>
+      <li><span class="kit-chip" style="background: var(--kit-end)"></span><span>Accent</span><code data-role="2"></code></li>
+    </ul>
+    <div class="kit-card-answers">
+      <button type="button" data-liked="true" aria-pressed="false">Yes</button>
+      <button type="button" data-liked="false" aria-pressed="false">No</button>
+    </div>
+    <p id="kit-vote-status" class="kit-card-status" aria-live="polite"></p>
+  </section>
 
   <script src="trady.js" defer></script>
   <script src="vote.js" defer></script>
